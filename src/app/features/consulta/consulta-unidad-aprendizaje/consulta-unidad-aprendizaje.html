@@ -54,7 +54,7 @@
     <div *ngFor="let curso of agrupadas | cursoFiltro:cursoSeleccionado" class="bg-white rounded-xl shadow p-6">
       <div *ngFor="let unidad of curso.unidades" class="mb-6">
         <div class="space-y-2">
-          <app-consulta-mensaje *ngFor="let consulta of unidad.consultas" [consulta]="consulta" />
+          <app-consulta-mensaje *ngFor="let consulta of unidad.consultas" [consulta]="consulta" [idUsuario]="idUsuario" (consultaRegistrada)="cargarConsultas()" />
         </div>
       </div>
     </div>
