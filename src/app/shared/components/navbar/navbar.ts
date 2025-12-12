@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
 import { CookieService } from 'ngx-cookie-service';
 import { CommonModule } from '@angular/common';
-import { environment } from '@envs/environment.development';
+import { environment } from '@envs/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -37,7 +37,13 @@ export class Navbar {
   }
 
   getFotoPerfil(): string {
-    return environment.URLBase + this.usuario?.fotoPerfil;
+    const foto = this.usuario?.fotoPerfil;
+
+    if (foto && foto.startsWith('http')) {
+      return foto; // Ya es una URL completa
+    }
+
+    return environment.URLBase + (foto ?? '');
   }
 
   getNombreCompleto(): string {

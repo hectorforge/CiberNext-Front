@@ -12,5 +12,5 @@ export const environment = {
     apiURLDocumentos: `${URL__BASE}/api/documentos`,
     apiURLUnidades: `${URL__BASE}/api/unidades`,
     apiURLConsultas: `${URL__BASE}/api/consultas`,
-    URLBase: `${URL__BASE}`
+    URLBase: `${URL__BASE}/api`
 };
