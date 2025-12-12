@@ -1,8 +1,9 @@
-import {Component, inject} from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
-import {AuthService} from '../../../core/services/auth-service';
-import {CookieService} from 'ngx-cookie-service';
-import {CommonModule} from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth-service';
+import { CookieService } from 'ngx-cookie-service';
+import { CommonModule } from '@angular/common';
+import { environment } from '@envs/environment.development';
 
 @Component({
   selector: 'app-navbar',
@@ -36,7 +37,7 @@ export class Navbar {
   }
 
   getFotoPerfil(): string {
-    return this.usuario?.fotoPerfil;
+    return environment.URLBase + this.usuario?.fotoPerfil;
   }
 
   getNombreCompleto(): string {

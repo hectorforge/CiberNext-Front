@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '@envs/environment.development';
+import { environment } from '@envs/environment';
 
 
 export interface CursoDto { id?: number; codigo?: string; nombre?: string; descripcion?: string; }
@@ -50,7 +50,7 @@ export class CoursesService {
   cursos = signal<CursoDto[]>([]);
   selected = signal<CursoDto | null>(null);
 
-  private api = environment.apiURLCursos; 
+  private api = environment.apiURLCursos;
 
   constructor(private http: HttpClient) {}
 
@@ -99,7 +99,7 @@ export class CoursesService {
   asignarProfesorDto(payload: { cursoId: number; profesorId: number; }) {
     return this.http.post(`${this.api}/asignar-profesor`, payload);
   }
-  
+
   registrarDocumento(doc: DocumentoDto): Observable<DocumentoDto> {
     return this.http.post<DocumentoDto>(`${this.api}/registrar-documento`, doc);
   }
@@ -107,7 +107,7 @@ export class CoursesService {
   eliminarDocumento(idDocumento: number): Observable<any> {
     return this.http.delete(`${this.api}/${idDocumento}/eliminar-documento`);
   }
-  
+
   actualizarDocumento(idCurso: number, doc: DocumentoDto): Observable<DocumentoDto> {
     return this.http.put<DocumentoDto>(`${this.api}/${idCurso}/actualizar-documento`, doc);
   }

@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '@envs/environment.development';
+import { environment } from '@envs/environment';
 
 export interface ProfesorDto {
   id?: number;
@@ -8,7 +8,7 @@ export interface ProfesorDto {
   apellido?: string;
   dni?: string;
   telefono?: string;
-   email?: string; 
+   email?: string;
   codigoProfesor?: string;
   correoProfesional?: string;
   biografia?: string;

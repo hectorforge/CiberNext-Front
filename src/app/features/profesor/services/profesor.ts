@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Profesor } from '../models/profesor';
 import { Observable } from 'rxjs';
-import { environment } from '@envs/environment.development'; 
+import { environment } from '@envs/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProfesorService {
-    private baseUrl = environment.apiURLProfesores; 
+    private baseUrl = environment.apiURLProfesores;
 
   constructor(private http: HttpClient) {}
 

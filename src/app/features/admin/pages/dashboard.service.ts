@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { forkJoin, catchError, map, of, Observable } from 'rxjs';
-import { environment } from '@envs/environment.development';
+import { environment } from '@envs/environment';
 
 @Injectable({ providedIn: 'root' })
 export class DashboardService {

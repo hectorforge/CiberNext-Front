@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '@envs/environment.development';
+import { environment } from '@envs/environment';
 
 export interface RegistroAlumnoRequestDto {
   cursoId: number;
@@ -37,7 +37,7 @@ export class RegisterStudentsService {
     const url = `${this.api}/buscar?filtro=${encodeURIComponent(filtro)}`;
     return this.http.get<RegistroAlumnoResponseDto[]>(url);
   }
-  
+
   save(payload: RegistroAlumnoRequestDto) {
     this.http.post<RegistroAlumnoResponseDto>(this.api, payload).subscribe({
       next: () => {
@@ -59,7 +59,7 @@ export class RegisterStudentsService {
   registerAlumno(payload: RegistroAlumnoRequestDto) {
     return this.http.post<RegistroAlumnoResponseDto>(this.api, payload, { observe: 'response' as const });
   }
-  
+
   delete(id: number) {
     this.http.delete(`${this.api}/${id}`).subscribe(() => this.load());
   }
